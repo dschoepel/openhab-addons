@@ -521,6 +521,7 @@
     <module>org.openhab.binding.volumio</module>
     <module>org.openhab.binding.warmup</module>
     <module>org.openhab.binding.weathercompany</module>
+    <module>org.openhab.binding.weatherflow</module>
     <module>org.openhab.binding.weatherunderground</module>
     <module>org.openhab.binding.webexteams</module>
     <module>org.openhab.binding.webthing</module>

@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<thing:thing-descriptions bindingId="weatherflow"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
+	xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
+
+	<bridge-type id="hub">
+		<label>Tempest Hub</label>
+		<description>WeatherFlow hub that connects Tempest weather stations to the network</description>
+		<semantic-equipment-tag>NetworkAppliance</semantic-equipment-tag>
+
+		<channels>
+			<channel id="rssi" typeId="rssi"/>
+			<channel id="uptime" typeId="uptime"/>
+		</channels>
+
+		<representation-property>serialNumber</representation-property>
+
+		<config-description>
+			<parameter name="serialNumber" type="text" required="true">
+				<label>Serial Number</label>
+				<description>Serial number of the hub, such as HB-00012345</description>
+			</parameter>
+		</config-description>
+	</bridge-type>
+
+	<thing-type id="tempest">
+		<supported-bridge-type-refs>
+			<bridge-type-ref id="hub"/>
+		</supported-bridge-type-refs>
+
+		<label>Tempest</label>
+		<description>WeatherFlow Tempest weather station</description>
+		<semantic-equipment-tag>WeatherStation</semantic-equipment-tag>
+
+		<channels>
+			<channel id="observation-time" typeId="observation-time"/>
+			<channel id="temperature" typeId="temperature"/>
+			<channel id="humidity" typeId="humidity"/>
+			<channel id="pressure" typeId="pressure"/>
+			<channel id="sea-level-pressure" typeId="sea-level-pressure"/>
+			<channel id="feels-like" typeId="feels-like"/>
+			<channel id="dew-point" typeId="dew-point"/>
+			<channel id="wet-bulb-temperature" typeId="wet-bulb-temperature"/>
+			<channel id="wind-speed" typeId="wind-speed"/>
+			<channel id="wind-gust" typeId="wind-gust"/>
+			<channel id="wind-lull" typeId="wind-lull"/>
+			<channel id="wind-direction" typeId="wind-direction"/>
+			<channel id="rapid-wind-speed" typeId="rapid-wind-speed"/>
+			<channel id="rapid-wind-direction" typeId="rapid-wind-direction"/>
+			<channel id="illuminance" typeId="illuminance"/>
+			<channel id="uv-index" typeId="uv-index"/>
+			<channel id="solar-radiation" typeId="solar-radiation"/>
+			<channel id="precipitation" typeId="precipitation"/>
+			<channel id="precipitation-rate" typeId="precipitation-rate"/>
+			<channel id="precipitation-type" typeId="precipitation-type"/>
+			<channel id="precipitation-start" typeId="precipitation-start"/>
+			<channel id="lightning-count" typeId="lightning-count"/>
+			<channel id="lightning-distance" typeId="lightning-distance"/>
+			<channel id="lightning-strike" typeId="lightning-strike"/>
+			<channel id="last-strike-time" typeId="last-strike-time"/>
+			<channel id="last-strike-distance" typeId="last-strike-distance"/>
+			<channel id="last-strike-energy" typeId="last-strike-energy"/>
+			<channel id="sensor-status" typeId="sensor-status"/>
+			<channel id="battery-voltage" typeId="battery-voltage"/>
+			<channel id="report-interval" typeId="report-interval"/>
+			<channel id="wind-sample-interval" typeId="wind-sample-interval"/>
+			<channel id="rssi" typeId="rssi"/>
+			<channel id="hub-rssi" typeId="hub-rssi"/>
+			<channel id="uptime" typeId="uptime"/>
+		</channels>
+
+		<representation-property>serialNumber</representation-property>
+
+		<config-description>
+			<parameter name="serialNumber" type="text" required="true">
+				<label>Serial Number</label>
+				<description>Serial number of the Tempest, such as ST-00012345</description>
+			</parameter>
+			<parameter name="elevation" type="decimal" unit="m">
+				<label>Elevation</label>
+				<description>Height of the Tempest above sea level in meters, needed for the sea level pressure</description>
+			</parameter>
+		</config-description>
+	</thing-type>
+
+	<channel-type id="rssi" advanced="true">
+		<item-type unitHint="dBm">Number:Power</item-type>
+		<label>Signal Strength</label>
+		<description>Strength of the received signal</description>
+		<category>QualityOfService</category>
+		<tags>
+			<point>Measurement</point>
+			<property>RSSI</property>
+		</tags>
+		<state readOnly="true" pattern="%d %unit%"/>
+	</channel-type>
+
+	<channel-type id="hub-rssi" advanced="true">
+		<item-type unitHint="dBm">Number:Power</item-type>
+		<label>Hub Signal Strength</label>
+		<description>Strength of the hub signal that the Tempest receives</description>
+		<category>QualityOfService</category>
+		<tags>
+			<point>Measurement</point>
+			<property>RSSI</property>
+		</tags>
+		<state readOnly="true" pattern="%d %unit%"/>
+	</channel-type>
+
+	<channel-type id="uptime" advanced="true">
+		<item-type unitHint="s">Number:Time</item-type>
+		<label>Uptime</label>
+		<description>Time since the last restart</description>
+		<category>Time</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Duration</property>
+		</tags>
+		<state readOnly="true" pattern="%d %unit%"/>
+	</channel-type>
+
+	<channel-type id="observation-time">
+		<item-type>DateTime</item-type>
+		<label>Observation Time</label>
+		<description>Time of the measurements</description>
+		<category>Time</category>
+		<tags>
+			<point>Status</point>
+			<property>Timestamp</property>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="temperature">
+		<item-type>Number:Temperature</item-type>
+		<label>Temperature</label>
+		<description>Air temperature</description>
+		<category>Temperature</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Temperature</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="humidity">
+		<item-type unitHint="%">Number:Dimensionless</item-type>
+		<label>Humidity</label>
+		<description>Relative humidity</description>
+		<category>Humidity</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Humidity</property>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+
+	<channel-type id="pressure">
+		<item-type>Number:Pressure</item-type>
+		<label>Station Pressure</label>
+		<description>Air pressure at the station, not adjusted to sea level</description>
+		<category>Pressure</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Pressure</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="wind-lull">
+		<item-type>Number:Speed</item-type>
+		<label>Wind Lull</label>
+		<description>Lowest wind speed in the report interval</description>
+		<category>Wind</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Wind</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="wind-speed">
+		<item-type>Number:Speed</item-type>
+		<label>Wind Speed</label>
+		<description>Average wind speed</description>
+		<category>Wind</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Wind</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="wind-gust">
+		<item-type>Number:Speed</item-type>
+		<label>Wind Gust</label>
+		<description>Highest wind speed</description>
+		<category>Wind</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Wind</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="wind-direction">
+		<item-type>Number:Angle</item-type>
+		<label>Wind Direction</label>
+		<description>Direction that the wind comes from</description>
+		<category>Wind</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Wind</property>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+
+	<channel-type id="rapid-wind-speed" advanced="true">
+		<item-type>Number:Speed</item-type>
+		<label>Rapid Wind Speed</label>
+		<description>Current wind speed, updated every few seconds</description>
+		<category>Wind</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Wind</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="rapid-wind-direction" advanced="true">
+		<item-type>Number:Angle</item-type>
+		<label>Rapid Wind Direction</label>
+		<description>Current wind direction, updated every few seconds</description>
+		<category>Wind</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Wind</property>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+
+	<channel-type id="illuminance">
+		<item-type>Number:Illuminance</item-type>
+		<label>Illuminance</label>
+		<description>Brightness of the daylight</description>
+		<category>Sun</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Illuminance</property>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+
+	<channel-type id="uv-index">
+		<item-type>Number</item-type>
+		<label>UV Index</label>
+		<description>Ultraviolet index</description>
+		<category>Sun</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Ultraviolet</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f"/>
+	</channel-type>
+
+	<channel-type id="solar-radiation">
+		<item-type>Number:Intensity</item-type>
+		<label>Solar Radiation</label>
+		<description>Power of the sunlight per area</description>
+		<category>Sun</category>
+		<tags>
+			<point>Measurement</point>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+
+	<channel-type id="precipitation">
+		<item-type unitHint="mm">Number:Length</item-type>
+		<label>Precipitation</label>
+		<description>Amount of precipitation in the interval</description>
+		<category>Rain</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Precipitation</property>
+		</tags>
+		<state readOnly="true" pattern="%.2f %unit%"/>
+	</channel-type>
+
+	<channel-type id="precipitation-rate">
+		<item-type unitHint="mm/h">Number:Speed</item-type>
+		<label>Precipitation Rate</label>
+		<description>Precipitation per hour, calculated from the last report</description>
+		<category>Rain</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Precipitation</property>
+		</tags>
+		<state readOnly="true" pattern="%.2f %unit%"/>
+	</channel-type>
+
+	<channel-type id="precipitation-type">
+		<item-type>String</item-type>
+		<label>Precipitation Type</label>
+		<description>Type of precipitation</description>
+		<category>Rain</category>
+		<tags>
+			<point>Status</point>
+			<property>Precipitation</property>
+		</tags>
+		<state readOnly="true">
+			<options>
+				<option value="NONE">None</option>
+				<option value="RAIN">Rain</option>
+				<option value="HAIL">Hail</option>
+				<option value="RAIN_HAIL">Rain and hail</option>
+			</options>
+		</state>
+	</channel-type>
+
+	<channel-type id="lightning-count">
+		<item-type>Number</item-type>
+		<label>Lightning Strikes</label>
+		<description>Number of lightning strikes</description>
+		<tags>
+			<point>Measurement</point>
+		</tags>
+		<state readOnly="true" pattern="%d"/>
+	</channel-type>
+
+	<channel-type id="lightning-distance">
+		<item-type unitHint="km">Number:Length</item-type>
+		<label>Lightning Distance</label>
+		<description>Average distance of the lightning strikes in the report interval</description>
+		<tags>
+			<point>Measurement</point>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+
+	<channel-type id="last-strike-time">
+		<item-type>DateTime</item-type>
+		<label>Last Strike Time</label>
+		<description>Time of the last lightning strike</description>
+		<category>Time</category>
+		<tags>
+			<point>Status</point>
+			<property>Timestamp</property>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="last-strike-distance">
+		<item-type unitHint="km">Number:Length</item-type>
+		<label>Last Strike Distance</label>
+		<description>Distance of the last lightning strike</description>
+		<tags>
+			<point>Measurement</point>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+
+	<channel-type id="last-strike-energy" advanced="true">
+		<item-type>Number</item-type>
+		<label>Last Strike Energy</label>
+		<description>Energy of the last lightning strike, a relative value without unit</description>
+		<tags>
+			<point>Measurement</point>
+		</tags>
+		<state readOnly="true" pattern="%.0f"/>
+	</channel-type>
+
+	<channel-type id="battery-voltage" advanced="true">
+		<item-type>Number:ElectricPotential</item-type>
+		<label>Battery Voltage</label>
+		<description>Voltage of the battery</description>
+		<category>Battery</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Voltage</property>
+		</tags>
+		<state readOnly="true" pattern="%.2f %unit%"/>
+	</channel-type>
+
+	<channel-type id="report-interval" advanced="true">
+		<item-type unitHint="min">Number:Time</item-type>
+		<label>Report Interval</label>
+		<description>Time between measurements</description>
+		<category>Time</category>
+		<tags>
+			<point>Status</point>
+			<property>Duration</property>
+		</tags>
+		<state readOnly="true" pattern="%d %unit%"/>
+	</channel-type>
+
+	<channel-type id="wind-sample-interval" advanced="true">
+		<item-type unitHint="s">Number:Time</item-type>
+		<label>Wind Sample Interval</label>
+		<description>Time between wind measurements</description>
+		<category>Time</category>
+		<tags>
+			<point>Status</point>
+			<property>Duration</property>
+		</tags>
+		<state readOnly="true" pattern="%d %unit%"/>
+	</channel-type>
+
+	<channel-type id="sensor-status">
+		<item-type>String</item-type>
+		<label>Sensor Status</label>
+		<description>OK, or the problems that the Tempest reports</description>
+		<tags>
+			<point>Status</point>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="feels-like">
+		<item-type>Number:Temperature</item-type>
+		<label>Feels Like</label>
+		<description>Temperature as it feels, with wind and humidity taken into account</description>
+		<category>Temperature</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Temperature</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="dew-point">
+		<item-type>Number:Temperature</item-type>
+		<label>Dew Point</label>
+		<description>Dew point temperature</description>
+		<category>Temperature</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Temperature</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="wet-bulb-temperature" advanced="true">
+		<item-type>Number:Temperature</item-type>
+		<label>Wet Bulb Temperature</label>
+		<description>Wet bulb temperature</description>
+		<category>Temperature</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Temperature</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="sea-level-pressure">
+		<item-type>Number:Pressure</item-type>
+		<label>Sea Level Pressure</label>
+		<description>Air pressure adjusted to sea level</description>
+		<category>Pressure</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Pressure</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="lightning-strike">
+		<kind>trigger</kind>
+		<label>Lightning Strike</label>
+		<description>Triggered when the Tempest detects a lightning strike</description>
+		<event/>
+	</channel-type>
+
+	<channel-type id="precipitation-start">
+		<kind>trigger</kind>
+		<label>Precipitation Start</label>
+		<description>Triggered when precipitation starts</description>
+		<event/>
+	</channel-type>
+
+</thing:thing-descriptions>

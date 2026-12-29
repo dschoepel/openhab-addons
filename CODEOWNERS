@@ -482,6 +482,7 @@
 /bundles/org.openhab.binding.volumio/ @miloit
 /bundles/org.openhab.binding.warmup/ @jamesmelville
 /bundles/org.openhab.binding.weathercompany/ @mhilbush
+/bundles/org.openhab.binding.weatherflow/ @dschoepel
 /bundles/org.openhab.binding.weatherunderground/ @lolodomo
 /bundles/org.openhab.binding.webexteams/ @tdeckers
 /bundles/org.openhab.binding.webthing/ @grro
