@@ -5,7 +5,8 @@
 
 	<type>binding</type>
 	<name>WeatherFlow Binding</name>
-	<description>Receives live measurements from WeatherFlow Tempest weather stations on the local network.</description>
-	<connection>local</connection>
+	<description>Receives live measurements from WeatherFlow Tempest weather stations on the local network, and their
+		forecast from the cloud.</description>
+	<connection>hybrid</connection>
 
 </addon:addon>

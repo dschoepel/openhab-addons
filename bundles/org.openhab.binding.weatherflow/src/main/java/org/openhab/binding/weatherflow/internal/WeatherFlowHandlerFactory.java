@@ -18,9 +18,12 @@ import java.util.Set;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
+import org.openhab.binding.weatherflow.internal.handler.ForecastHandler;
 import org.openhab.binding.weatherflow.internal.handler.HubHandler;
 import org.openhab.binding.weatherflow.internal.handler.TempestHandler;
 import org.openhab.binding.weatherflow.internal.udp.WeatherFlowUdpReceiver;
+import org.openhab.core.i18n.UnitProvider;
+import org.openhab.core.io.net.http.HttpClientFactory;
 import org.openhab.core.thing.Bridge;
 import org.openhab.core.thing.Thing;
 import org.openhab.core.thing.ThingTypeUID;
@@ -40,13 +43,19 @@ import org.osgi.service.component.annotations.Reference;
 @NonNullByDefault
 @Component(configurationPid = "binding.weatherflow", service = ThingHandlerFactory.class)
 public class WeatherFlowHandlerFactory extends BaseThingHandlerFactory {
-    private static final Set<ThingTypeUID> SUPPORTED_THING_TYPES_UIDS = Set.of(THING_TYPE_HUB, THING_TYPE_TEMPEST);
+    private static final Set<ThingTypeUID> SUPPORTED_THING_TYPES_UIDS = Set.of(THING_TYPE_HUB, THING_TYPE_TEMPEST,
+            THING_TYPE_FORECAST);
 
     private final WeatherFlowUdpReceiver udpReceiver;
+    private final HttpClientFactory httpClientFactory;
+    private final UnitProvider unitProvider;
 
     @Activate
-    public WeatherFlowHandlerFactory(@Reference WeatherFlowUdpReceiver udpReceiver) {
+    public WeatherFlowHandlerFactory(@Reference WeatherFlowUdpReceiver udpReceiver,
+            @Reference HttpClientFactory httpClientFactory, @Reference UnitProvider unitProvider) {
         this.udpReceiver = udpReceiver;
+        this.httpClientFactory = httpClientFactory;
+        this.unitProvider = unitProvider;
     }
 
     @Override
@@ -62,6 +71,9 @@ public class WeatherFlowHandlerFactory extends BaseThingHandlerFactory {
         }
         if (THING_TYPE_TEMPEST.equals(thingTypeUID)) {
             return new TempestHandler(thing);
+        }
+        if (THING_TYPE_FORECAST.equals(thingTypeUID)) {
+            return new ForecastHandler(thing, httpClientFactory.getCommonHttpClient(), unitProvider);
         }
         return null;
     }

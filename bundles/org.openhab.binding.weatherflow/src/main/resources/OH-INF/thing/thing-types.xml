@@ -84,6 +84,126 @@
 		</config-description>
 	</thing-type>
 
+	<thing-type id="forecast">
+		<label>Forecast</label>
+		<description>Current conditions and forecast for a station from the WeatherFlow cloud</description>
+		<semantic-equipment-tag>WeatherService</semantic-equipment-tag>
+
+		<channel-groups>
+			<channel-group id="station" typeId="station"/>
+			<channel-group id="current" typeId="current"/>
+			<channel-group id="hourly" typeId="hourly"/>
+			<channel-group id="daily" typeId="daily"/>
+		</channel-groups>
+
+		<representation-property>stationId</representation-property>
+
+		<config-description>
+			<parameter name="stationId" type="integer" min="1" required="true">
+				<label>Station ID</label>
+				<description>Number of the station: the last part of the address of the station page on tempestwx.com</description>
+			</parameter>
+			<parameter name="token" type="text" required="true">
+				<context>password</context>
+				<label>Access Token</label>
+				<description>Personal access token, created on tempestwx.com under Settings, Data Authorizations</description>
+			</parameter>
+			<parameter name="refreshInterval" type="integer" min="5" unit="min">
+				<label>Refresh Interval</label>
+				<description>Time between forecast requests</description>
+				<default>15</default>
+				<advanced>true</advanced>
+			</parameter>
+		</config-description>
+	</thing-type>
+
+	<channel-group-type id="station">
+		<label>Station</label>
+		<channels>
+			<channel id="name" typeId="name"/>
+			<channel id="json" typeId="json"/>
+		</channels>
+	</channel-group-type>
+
+	<channel-group-type id="current">
+		<label>Current Conditions</label>
+		<channels>
+			<channel id="observation-time" typeId="observation-time"/>
+			<channel id="conditions" typeId="conditions"/>
+			<channel id="icon" typeId="icon"/>
+			<channel id="temperature" typeId="temperature"/>
+			<channel id="feels-like" typeId="feels-like"/>
+			<channel id="dew-point" typeId="dew-point"/>
+			<channel id="wet-bulb-temperature" typeId="wet-bulb-temperature"/>
+			<channel id="wet-bulb-globe-temperature" typeId="wet-bulb-globe-temperature"/>
+			<channel id="humidity" typeId="humidity"/>
+			<channel id="pressure" typeId="pressure"/>
+			<channel id="sea-level-pressure" typeId="sea-level-pressure"/>
+			<channel id="pressure-trend" typeId="pressure-trend"/>
+			<channel id="wind-speed" typeId="wind-speed"/>
+			<channel id="wind-gust" typeId="wind-gust"/>
+			<channel id="wind-direction" typeId="wind-direction"/>
+			<channel id="solar-radiation" typeId="solar-radiation"/>
+			<channel id="illuminance" typeId="illuminance"/>
+			<channel id="uv-index" typeId="uv-index"/>
+			<channel id="precipitation-today" typeId="precipitation">
+				<label>Precipitation Today</label>
+			</channel>
+			<channel id="precipitation-yesterday" typeId="precipitation">
+				<label>Precipitation Yesterday</label>
+			</channel>
+			<channel id="lightning-count-1h" typeId="lightning-count">
+				<label>Lightning Strikes Last Hour</label>
+			</channel>
+			<channel id="lightning-count-3h" typeId="lightning-count">
+				<label>Lightning Strikes Last 3 Hours</label>
+			</channel>
+			<channel id="last-strike-time" typeId="last-strike-time"/>
+			<channel id="last-strike-distance" typeId="last-strike-distance"/>
+		</channels>
+	</channel-group-type>
+
+	<channel-group-type id="hourly">
+		<label>Hourly Forecast</label>
+		<description>Forecast for each hour, as a time series</description>
+		<channels>
+			<channel id="conditions" typeId="conditions"/>
+			<channel id="icon" typeId="icon"/>
+			<channel id="temperature" typeId="temperature"/>
+			<channel id="feels-like" typeId="feels-like"/>
+			<channel id="humidity" typeId="humidity"/>
+			<channel id="sea-level-pressure" typeId="sea-level-pressure"/>
+			<channel id="precipitation" typeId="precipitation"/>
+			<channel id="precipitation-probability" typeId="precipitation-probability"/>
+			<channel id="wind-speed" typeId="wind-speed"/>
+			<channel id="wind-gust" typeId="wind-gust"/>
+			<channel id="wind-direction" typeId="wind-direction"/>
+			<channel id="uv-index" typeId="uv-index"/>
+		</channels>
+	</channel-group-type>
+
+	<channel-group-type id="daily">
+		<label>Daily Forecast</label>
+		<description>Forecast for each day, as a time series</description>
+		<channels>
+			<channel id="conditions" typeId="conditions"/>
+			<channel id="icon" typeId="icon"/>
+			<channel id="high-temperature" typeId="temperature">
+				<label>High Temperature</label>
+			</channel>
+			<channel id="low-temperature" typeId="temperature">
+				<label>Low Temperature</label>
+			</channel>
+			<channel id="precipitation-probability" typeId="precipitation-probability"/>
+			<channel id="sunrise" typeId="sun-time">
+				<label>Sunrise</label>
+			</channel>
+			<channel id="sunset" typeId="sun-time">
+				<label>Sunset</label>
+			</channel>
+		</channels>
+	</channel-group-type>
+
 	<channel-type id="rssi" advanced="true">
 		<item-type unitHint="dBm">Number:Power</item-type>
 		<label>Signal Strength</label>
@@ -416,6 +536,52 @@
 		<state readOnly="true"/>
 	</channel-type>
 
+	<channel-type id="name">
+		<item-type>String</item-type>
+		<label>Station Name</label>
+		<description>Name of the weather station</description>
+		<tags>
+			<point>Status</point>
+			<property>Info</property>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="json" advanced="true">
+		<item-type>String</item-type>
+		<label>Forecast JSON</label>
+		<description>Complete answer of the WeatherFlow API in JSON format, for use in widgets and rules</description>
+		<tags>
+			<point>Status</point>
+			<property>Info</property>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="conditions">
+		<item-type>String</item-type>
+		<label>Conditions</label>
+		<description>Description of the weather</description>
+		<category>Sun_Clouds</category>
+		<tags>
+			<point>Status</point>
+			<property>Info</property>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="icon" advanced="true">
+		<item-type>String</item-type>
+		<label>Icon</label>
+		<description>Name of the WeatherFlow weather icon, such as clear-day</description>
+		<category>Sun_Clouds</category>
+		<tags>
+			<point>Status</point>
+			<property>Info</property>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+
 	<channel-type id="feels-like">
 		<item-type>Number:Temperature</item-type>
 		<label>Feels Like</label>
@@ -452,6 +618,18 @@
 		<state readOnly="true" pattern="%.1f %unit%"/>
 	</channel-type>
 
+	<channel-type id="wet-bulb-globe-temperature" advanced="true">
+		<item-type>Number:Temperature</item-type>
+		<label>Wet Bulb Globe Temperature</label>
+		<description>Measure of the heat stress in direct sunlight</description>
+		<category>Temperature</category>
+		<tags>
+			<point>Measurement</point>
+			<property>Temperature</property>
+		</tags>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
 	<channel-type id="sea-level-pressure">
 		<item-type>Number:Pressure</item-type>
 		<label>Sea Level Pressure</label>
@@ -462,6 +640,48 @@
 			<property>Pressure</property>
 		</tags>
 		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="pressure-trend">
+		<item-type>String</item-type>
+		<label>Pressure Trend</label>
+		<description>Whether the air pressure is falling, steady or rising</description>
+		<category>Pressure</category>
+		<tags>
+			<point>Status</point>
+			<property>Pressure</property>
+		</tags>
+		<state readOnly="true">
+			<options>
+				<option value="falling">Falling</option>
+				<option value="steady">Steady</option>
+				<option value="rising">Rising</option>
+			</options>
+		</state>
+	</channel-type>
+
+	<channel-type id="precipitation-probability">
+		<item-type unitHint="%">Number:Dimensionless</item-type>
+		<label>Precipitation Probability</label>
+		<description>Probability of precipitation</description>
+		<category>Rain</category>
+		<tags>
+			<point>Forecast</point>
+			<property>Precipitation</property>
+		</tags>
+		<state readOnly="true" pattern="%.0f %unit%"/>
+	</channel-type>
+
+	<channel-type id="sun-time">
+		<item-type>DateTime</item-type>
+		<label>Sun Time</label>
+		<description>Time of sunrise or sunset</description>
+		<category>Time</category>
+		<tags>
+			<point>Forecast</point>
+			<property>Timestamp</property>
+		</tags>
+		<state readOnly="true"/>
 	</channel-type>
 
 	<channel-type id="lightning-strike">

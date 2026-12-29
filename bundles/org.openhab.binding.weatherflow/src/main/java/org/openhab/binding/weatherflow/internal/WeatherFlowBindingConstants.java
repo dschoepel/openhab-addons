@@ -27,6 +27,7 @@ public class WeatherFlowBindingConstants {
 
     public static final ThingTypeUID THING_TYPE_HUB = new ThingTypeUID(BINDING_ID, "hub");
     public static final ThingTypeUID THING_TYPE_TEMPEST = new ThingTypeUID(BINDING_ID, "tempest");
+    public static final ThingTypeUID THING_TYPE_FORECAST = new ThingTypeUID(BINDING_ID, "forecast");
 
     public static final String CONFIG_SERIAL_NUMBER = "serialNumber";
 
@@ -70,4 +71,27 @@ public class WeatherFlowBindingConstants {
     public static final String CHANNEL_WIND_SAMPLE_INTERVAL = "wind-sample-interval";
     public static final String CHANNEL_SENSOR_STATUS = "sensor-status";
     public static final String CHANNEL_HUB_RSSI = "hub-rssi";
+
+    // Forecast channel groups
+    public static final String GROUP_STATION = "station";
+    public static final String GROUP_CURRENT = "current";
+    public static final String GROUP_HOURLY = "hourly";
+    public static final String GROUP_DAILY = "daily";
+
+    // Forecast channels, besides the ones shared with the Tempest
+    public static final String CHANNEL_NAME = "name";
+    public static final String CHANNEL_JSON = "json";
+    public static final String CHANNEL_CONDITIONS = "conditions";
+    public static final String CHANNEL_ICON = "icon";
+    public static final String CHANNEL_WET_BULB_GLOBE = "wet-bulb-globe-temperature";
+    public static final String CHANNEL_PRESSURE_TREND = "pressure-trend";
+    public static final String CHANNEL_PRECIPITATION_TODAY = "precipitation-today";
+    public static final String CHANNEL_PRECIPITATION_YESTERDAY = "precipitation-yesterday";
+    public static final String CHANNEL_LIGHTNING_COUNT_1H = "lightning-count-1h";
+    public static final String CHANNEL_LIGHTNING_COUNT_3H = "lightning-count-3h";
+    public static final String CHANNEL_PRECIPITATION_PROBABILITY = "precipitation-probability";
+    public static final String CHANNEL_HIGH_TEMPERATURE = "high-temperature";
+    public static final String CHANNEL_LOW_TEMPERATURE = "low-temperature";
+    public static final String CHANNEL_SUNRISE = "sunrise";
+    public static final String CHANNEL_SUNSET = "sunset";
 }
